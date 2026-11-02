@@ -82,6 +82,26 @@
   function leer(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function borrar(k){ try{ localStorage.removeItem(k); }catch(e){} }
 
+  /* 02-11-2026 · El tema elegido viaja TAMBIÉN en el enlace del correo
+     (?tema=<track_id>). localStorage no cruza de navegador: quien elige desde
+     el navegador de Instagram o TikTok (el link-in-bio) y abre el correo en
+     Safari volvía sin nada que recuperar, y la página no decía nada.
+     Reportado y reproducido. El parámetro manda; localStorage queda de respaldo.
+     Supabase lo acepta: la lista de redirecciones permite https://www.zignalez.cl/** */
+  function temaDelEnlace(){
+    try{ return new URLSearchParams(location.search).get('tema'); }catch(e){ return null; }
+  }
+  /* Un enlace ya usado o vencido vuelve con #error_code=otp_expired. Antes se
+     ignoraba y la persona caía en la ruleta como si no hubiera pasado nada. */
+  function errorDelEnlace(){
+    try{
+      var h = new URLSearchParams((location.hash || '').replace(/^#/, ''));
+      var q = new URLSearchParams(location.search);
+      return h.get('error_code') || h.get('error') || q.get('error_code') || q.get('error');
+    }catch(e){ return null; }
+  }
+  function limpiarUrl(){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
+
   /* ── 1 · Cargar los temas sorteables ──────────────────────────────── */
   if(!sb){
     $('subRueda').textContent = 'No se pudo cargar. Prueba recargando la página.';
@@ -89,7 +109,15 @@
   }
 
   sb.rpc('preview_publico').then(function(r){
-    if(r && r.error){ console.warn('preview_publico:', r.error); }
+    if(r && r.error){
+      /* 02-11-2026 · Un fallo del backend NO es "no hay extractos": se dice
+         distinto, para no esconder una caída (Supabase pausado el 22-10). */
+      console.warn('preview_publico:', r.error);
+      $('subRueda').textContent = 'La ruleta no está disponible ahora. Prueba en un rato.';
+      $('bGirar').remove();
+      evento('ruleta_error');
+      return;
+    }
     temas = (r && r.data) || [];
 
     if(temas.length === 0){
@@ -251,6 +279,24 @@
     evento(pub ? 'ruleta_tema_publicado' : 'ruleta_tema_inedito');
     pararAudio(); pintarOnda(-1);
     paso('paso-tema');
+    prefirmar(t);
+  }
+
+  /* 02-11-2026 · En iPhone, Safari solo deja sonar audio si play() ocurre
+     DENTRO del toque. Antes el toque pedía la URL firmada a Supabase y llamaba
+     a play() al volver la respuesta: el gesto ya había expirado y el primer
+     toque fallaba ("TOCA OTRA VEZ PARA OÍR"). Ahora la URL se firma al mostrar
+     el tema, y el toque solo reproduce. Vence a los 300 s; se usa hasta los 240. */
+  var firmada = null;
+  function prefirmar(t){
+    firmada = null;
+    if(!t || !t.preview_path) return;
+    var id = t.track_id;
+    sb.storage.from('maquetas').createSignedUrl(t.preview_path, 300).then(function(res){
+      if(res && !res.error && res.data && res.data.signedUrl && salido && salido.track_id === id){
+        firmada = { id: id, url: res.data.signedUrl, t: Date.now() };
+      }
+    });
   }
 
   function pararAudio(){
@@ -275,6 +321,19 @@
     if(firmadoPara === salido.track_id && audio.src){
       audio.play().then(function(){ if(disco) disco.sonando(true); $('icoPlay').setAttribute('d','M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z'); raf = requestAnimationFrame(seguir); })
                   .catch(function(){ $('tEstado').textContent = 'TOCA OTRA VEZ PARA OÍR'; });
+      return;
+    }
+
+    if(firmada && firmada.id === salido.track_id && (Date.now() - firmada.t) < 240000){
+      firmadoPara = salido.track_id;
+      audio.src = firmada.url;
+      audio.play().then(function(){
+        evento('extracto_play');
+        if(disco) disco.sonando(true);
+        $('tEstado').textContent = publicado(salido) ? 'YA ESTÁ EN LAS PLATAFORMAS' : 'NO ESTÁ EN NINGUNA PLATAFORMA';
+        $('icoPlay').setAttribute('d','M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z');
+        raf = requestAnimationFrame(seguir);
+      }).catch(function(){ $('tEstado').textContent = 'TOCA OTRA VEZ PARA OÍR'; });
       return;
     }
 
@@ -376,7 +435,7 @@
 
     sb.auth.signInWithOtp({
       email: correo,
-      options: { emailRedirectTo: location.origin + '/ruleta' }
+      options: { emailRedirectTo: location.origin + '/ruleta?tema=' + encodeURIComponent(elegido.track_id) }
     }).then(function(r){
       if(r && r.error){
         b.disabled = false;
@@ -397,9 +456,30 @@
   });
 
   /* ── 5 · Vuelta del magic link: registrar la elección ──────────────── */
+  function marcarFicha(t){
+    var caja = $('fichas'); if(!caja) return;
+    var i = temas.indexOf(t);
+    Array.prototype.forEach.call(caja.children, function(x, j){
+      x.setAttribute('aria-pressed', j === i ? 'true' : 'false');
+    });
+  }
+
   function volviendoDelCorreo(){
-    var pend = leer(PENDIENTE);
+    var pend = temaDelEnlace() || leer(PENDIENTE);
     if(!pend) return;
+    var t = temas.filter(function(x){ return x.track_id === pend; })[0];
+
+    if(errorDelEnlace()){
+      /* El enlace se usó o venció. Se conserva la elección y se pide otro. */
+      evento('enlace_invalido');
+      guardar(PENDIENTE, pend);
+      if(t){ elegido = t; marcarFicha(t); validar(); }
+      limpiarUrl();
+      aviso('Ese enlace ya se usó o venció. Escribe tu correo de nuevo y te mando otro.', true);
+      paso('paso-elegir');
+      return;
+    }
+
     sb.auth.getSession().then(function(s){
       if(!(s && s.data && s.data.session)) return;   /* aún sin confirmar */
 
@@ -409,12 +489,16 @@
          registrar_eleccion no existe y la RPC falla; eso no puede costarle el
          tema a quien ya dejó su correo (M-7: el fallo no se traga en silencio,
          pero tampoco se le cobra al usuario). */
-      var t = temas.filter(function(x){ return x.track_id === pend; })[0];
       borrar(PENDIENTE);
+      limpiarUrl();
       evento('optin_confirmado');
       /* El tema elegido se abre siempre: lo pagó con su correo. mostrarTema lo
          marca como oído, así que el candado sigue valiendo para los demás. */
-      if(t){ salido = t; mostrarTema(t); }
+      if(t){
+        salido = t; mostrarTema(t);
+        /* No se puede reproducir solo: el navegador exige un toque. Se dice. */
+        $('tEstado').textContent = 'TU TEMA ESTÁ LISTO · TOCA PLAY';
+      }
       else { evento('eleccion_sin_tema'); }   /* el tema dejó de estar disponible */
 
       sb.rpc('registrar_eleccion', { p_track_id: pend }).then(function(r){
