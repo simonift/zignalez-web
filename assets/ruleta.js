@@ -59,6 +59,9 @@
   var PUBLICADOS = {
     '780cc3ba-9476-4f18-8f82-20ae7bdfdbf7': {   /* LUCE BIEN · salió 01-10-2026 */
       url: 'https://orcd.co/lucebienzignalezachefox?utm_source=zignalez.cl&utm_medium=ruleta&utm_campaign=lucebien'
+    },
+    'a23fdccd-ec05-4454-a278-c22452013881': {   /* ORBITÁNDOTE · salió 05-11-2026 */
+      url: 'https://open.spotify.com/album/74NiM3SYExUYgtT4vTIy55?utm_source=zignalez.cl&utm_medium=ruleta&utm_campaign=orbitandote'
     }
   };
   function publicado(t){ return t ? (PUBLICADOS[t.track_id] || null) : null; }
