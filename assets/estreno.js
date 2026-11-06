@@ -226,11 +226,11 @@
   /* Compartir nativo (Web Share API); sin soporte, copia el enlace. */
   var share = document.getElementById('btnCompartir');
   if(share){
-    var urlShare = 'https://zignalez.cl/?utm_source=share&utm_medium=whatsapp&utm_campaign=lucebien';
+    var urlShare = 'https://zignalez.cl/?utm_source=share&utm_medium=whatsapp&utm_campaign=orbitandote';
     share.addEventListener('click', function(){
       clarity('share');
       if(navigator.share){
-        navigator.share({ title: 'LUCE BIEN — Zignalez, ACHEH & D-FOX', text: 'Salió LUCE BIEN. Escúchalo y mira el video:', url: urlShare }).catch(function(){});
+        navigator.share({ title: 'ORBITÁNDOTE — Zignalez', text: 'Salió ORBITÁNDOTE. Escúchalo:', url: urlShare }).catch(function(){});
         return;
       }
       var txt = share.textContent;

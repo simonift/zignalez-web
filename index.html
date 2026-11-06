@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUCE BIEN — Zignalez, ACHEH &amp; D-FOX · ya disponible</title>
-<meta name="description" content="LUCE BIEN, lo nuevo de Zignalez con ACHEH y D-FOX, prod. Le Carter y MillDiass. Ya disponible en todas las plataformas, con video oficial en 4K.">
+<title>ORBITÁNDOTE — Zignalez · ya disponible</title>
+<meta name="description" content="ORBITÁNDOTE, lo nuevo de Zignalez, prod. Le Carter. Ya disponible en Spotify, Apple Music y todas las plataformas.">
 <link rel="canonical" href="https://zignalez.cl/">
 
 <!-- Identidad en la pestaña y en el escritorio. Antes no habia ninguna: el
@@ -22,18 +22,18 @@
 <meta property="og:site_name" content="Zignalez">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://zignalez.cl/">
-<meta property="og:title" content="LUCE BIEN — Zignalez, ACHEH &amp; D-FOX · ya disponible">
-<meta property="og:description" content="Ya está afuera, en todas las plataformas. Escúchalo y mira el video oficial en 4K.">
-<meta property="og:image" content="https://zignalez.cl/og-lucebien.jpg?v=2">
+<meta property="og:title" content="ORBITÁNDOTE — Zignalez · ya disponible">
+<meta property="og:description" content="ORBITÁNDOTE ya está afuera, en todas las plataformas. Escúchalo.">
+<meta property="og:image" content="https://zignalez.cl/og-orbitandote.jpg?v=1">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LUCE BIEN — Zignalez con ACHEH y D-FOX en el set del video">
+<meta property="og:image:alt" content="Portada de ORBITÁNDOTE, de Zignalez">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LUCE BIEN — Zignalez, ACHEH &amp; D-FOX · ya disponible">
-<meta name="twitter:description" content="Ya está afuera, en todas las plataformas. Escúchalo y mira el video oficial en 4K.">
-<meta name="twitter:image" content="https://zignalez.cl/og-lucebien.jpg?v=2">
+<meta name="twitter:title" content="ORBITÁNDOTE — Zignalez · ya disponible">
+<meta name="twitter:description" content="ORBITÁNDOTE ya está afuera, en todas las plataformas. Escúchalo.">
+<meta name="twitter:image" content="https://zignalez.cl/og-orbitandote.jpg?v=1">
 
 <!-- MusicGroup NO produce resultados enriquecidos en Google: eso es folclore
      SEO. Lo que hace es desambiguar la entidad (Zignalez = artista musical
@@ -815,25 +815,28 @@
            estreno el CTA primario es el pre-save; después, "Escuchar ahora" al
            mismo enlace (Orchard lo redirige al release). Spotify artista baja a
            secundario mientras dure la campaña; la lista sigue arriba del pliegue. -->
-      <div class="estreno-hero" id="estrenoHero" data-estreno="2026-10-01T20:00:00-03:00">
+      <!-- 06-11-2026 · El bloque pasa a ORBITÁNDOTE (salió el 05-11-2026). Se reutiliza
+           el mismo mecanismo de dos estados; con la fecha ya pasada queda en POST.
+           Sin video oficial todavía: la tarjeta muestra la portada y va a Spotify,
+           y se quitan "Ver en YouTube" y la nota de espera, que eran de LUCE BIEN. -->
+      <div class="estreno-hero" id="estrenoHero" data-estreno="2026-11-05T20:00:00-03:00">
         <div class="estreno-hero-kicker"><span data-pre>Próximo estreno</span><span class="ya-badge" data-post hidden data-hoy="Salió hoy" data-luego="Ya salió">Salió hoy</span></div>
-        <div class="estreno-hero-title">LUCE BIEN</div>
-        <div class="estreno-hero-feat">Zignalez, ACHEH &amp; D-FOX</div>
-        <div class="estreno-hero-fecha"><span data-pre>1 de octubre · 20:00</span><span data-post hidden data-hoy="Desde hoy a las 20:00 · Spotify, Apple, YouTube y donde escuches" data-luego="Desde el 1 de octubre · Spotify, Apple, YouTube y donde escuches">Desde hoy a las 20:00 · Spotify, Apple, YouTube y donde escuches</span> <span class="cd" id="estrenoCd" aria-live="polite"></span></div>
+        <div class="estreno-hero-title">ORBITÁNDOTE</div>
+        <div class="estreno-hero-feat">Zignalez · prod. Le Carter</div>
+        <div class="estreno-hero-fecha"><span data-pre>5 de noviembre · 20:00</span><span data-post hidden data-hoy="Desde hoy a las 20:00 · Spotify, Apple Music y donde escuches" data-luego="Desde el 5 de noviembre · Spotify, Apple Music y donde escuches">Desde el 5 de noviembre · Spotify, Apple Music y donde escuches</span> <span class="cd" id="estrenoCd" aria-live="polite"></span></div>
         <!-- 01-10-2026 · POST: tarjeta del video oficial. El href real (youtu.be) funciona sin
              JS y como enlace; con JS, estreno.js la intercepta y reproduce en el slide 0,
              una sola ruta de iframe. "Ver en YouTube" queda como enlace explícito. -->
-        <a class="estreno-vcard" data-post hidden href="https://youtu.be/f1n262mj6AE" data-cta="video-hero-card" data-yt-play
-           aria-label="Reproducir el video oficial de LUCE BIEN">
-          <img src="assets/poster-13587d37.jpg" alt="" width="112" height="63" decoding="async">
+        <a class="estreno-vcard" data-post hidden href="https://open.spotify.com/album/74NiM3SYExUYgtT4vTIy55?utm_source=zignalez.cl&amp;utm_medium=hero-card&amp;utm_campaign=orbitandote" data-cta="portada-hero-card" target="_blank" rel="noopener"
+           aria-label="Escuchar ORBITÁNDOTE en Spotify">
+          <img src="assets/link-orbitandote.jpg" alt="" width="63" height="63" style="width:63px;height:63px;object-fit:cover" decoding="async">
           <span class="estreno-vcard-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="estreno-vcard-txt"><b>Video oficial · LUCE BIEN</b><small>YouTube · 3:00 · 4K</small></span>
+          <span class="estreno-vcard-txt"><b>ORBITÁNDOTE · ya disponible</b><small>Spotify · 2:54</small></span>
         </a>
-        <p class="estreno-vcard-nota" data-post hidden data-yt-espera>El video se habilita en YouTube en unos minutos. Mientras, escúchalo.</p>
         <!-- 02-10-2026 · Créditos en línea propia, no en el título: el hero cortaba en
              dos renglones a 390 px y MillDiass faltaba. Grafía y roles tomados de los
              Credits de Spotify del release (fuente declarada: División Rec). -->
-        <p class="estreno-creditos" data-post hidden>Beat: Le Carter · Grabación, mezcla y master: MillDiass</p>
+        <p class="estreno-creditos" data-post hidden>Beat: Le Carter</p>
         <!-- 30-09-2026 · Cuenta regresiva al segundo (estreno.js). La version hablada
              (#estrenoCd, por minuto) sigue arriba: un lector de pantalla no debe oir
              un numero nuevo cada segundo. -->
@@ -845,9 +848,8 @@
         </div>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" id="ctaEstreno" data-cta="presave-hero" data-pre-txt="Guardar en Spotify / Apple" data-post-txt="Escúchalo ahora ↗" href="https://orcd.co/lucebienzignalezachefox?utm_source=zignalez.cl&amp;utm_medium=hero&amp;utm_campaign=lucebien" target="_blank" rel="noopener">Guardar en Spotify / Apple</a>
+        <a class="btn btn-primary" id="ctaEstreno" data-cta="presave-hero" data-pre-txt="Guardar en Spotify / Apple" data-post-txt="Escúchalo ahora ↗" href="https://open.spotify.com/album/74NiM3SYExUYgtT4vTIy55?utm_source=zignalez.cl&amp;utm_medium=hero&amp;utm_campaign=orbitandote" target="_blank" rel="noopener">Escúchalo ahora ↗</a>
         <a class="btn btn-ghost" href="#estreno" data-pre>▶ Ver adelanto</a>
-        <a class="link-inline" href="https://youtu.be/f1n262mj6AE" data-post hidden data-cta="video-hero-yt" data-yt-link target="_blank" rel="noopener">Ver en YouTube ↗</a>
         <!-- 01-10-2026 · Compartir nativo (Web Share API): el sitio se mueve por DM y WhatsApp.
              Sin navigator.share, copia el enlace. Solo en POST. -->
         <button class="btn btn-ghost" type="button" id="btnCompartir" data-post hidden data-cta="share">Mándaselo a alguien</button>
@@ -995,7 +997,7 @@
         <div id="members-gate">
           <div class="lock">🔒</div>
           <h2>Maquetas inéditas · solo miembros</h2>
-          <p>Un extracto de cada maqueta que todavía no sale, con la letra al tiempo. HAYABUSA, LUCE BIEN y lo que viene — primero acá, para los que están en la lista.</p>
+          <p>Un extracto de cada maqueta que todavía no sale, con la letra al tiempo. HAYABUSA, CARAMELO y lo que viene — primero acá, para los que están en la lista.</p>
           <p class="muted" style="font-size:14px">Entras con tu correo. Sin contraseñas que memorizar.</p>
           <div class="members-login">
             <form id="login-form" novalidate>
