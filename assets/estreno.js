@@ -56,7 +56,10 @@
          siguiente seguía diciendo "Salió hoy", porque solo habían pasado 14 h. */
       var hoy = mismoDiaCL(ahora(), T);
       document.querySelectorAll('[data-hoy][data-luego]').forEach(function(el){ el.textContent = el.getAttribute(hoy ? 'data-hoy' : 'data-luego'); });
-      if(!/ya salió/i.test(document.title)) document.title = 'LUCE BIEN — ya salió · Zignalez, ACHEH & D-FOX';
+      /* 25-12-2026 · El título sale del propio bloque (.estreno-hero-title). Antes estaba
+         fijo en LUCE BIEN y la pestaña siguió diciéndolo con ORBITÁNDOTE y HAYABUSA. */
+      var tHero = document.querySelector('.estreno-hero-title');
+      if(tHero && !/ya salió/i.test(document.title)) document.title = tHero.textContent.trim() + ' — ya salió · Zignalez';
     }
   }
 
@@ -226,11 +229,11 @@
   /* Compartir nativo (Web Share API); sin soporte, copia el enlace. */
   var share = document.getElementById('btnCompartir');
   if(share){
-    var urlShare = 'https://zignalez.cl/?utm_source=share&utm_medium=whatsapp&utm_campaign=orbitandote';
+    var urlShare = 'https://zignalez.cl/?utm_source=share&utm_medium=whatsapp&utm_campaign=hayabusa';
     share.addEventListener('click', function(){
       clarity('share');
       if(navigator.share){
-        navigator.share({ title: 'ORBITÁNDOTE — Zignalez', text: 'Salió ORBITÁNDOTE. Escúchalo:', url: urlShare }).catch(function(){});
+        navigator.share({ title: 'HAYABUSA — Zignalez', text: 'Salió HAYABUSA. Escúchala:', url: urlShare }).catch(function(){});
         return;
       }
       var txt = share.textContent;

@@ -10,9 +10,12 @@
   var VIDEOS = [
     /* desde: el video es PRIVADO en YouTube hasta el estreno; antes de esa hora no se pinta
        (una tarjeta con "video no disponible" es peor que ninguna). ?estreno=post lo fuerza. */
-    {yt:"f1n262mj6AE", t:"LUCE BIEN (ft ACHEH & D-FOX)", badge:"Estreno", uv:true, sp:"https://orcd.co/lucebienzignalezachefox?utm_source=zignalez.cl&utm_medium=videos&utm_campaign=lucebien", desde:"2026-10-01T20:00:00-03:00"},
-    {yt:"lzW1ZlMEqTs", t:"ORBITÁNDOTE (Studio Preview)", badge:"Preview", sp:ARTIST_SPOTIFY},
-    {yt:"sf9pJw4ww8w", t:"HAYABUSA (Live)", badge:"con Flacko Loyal", uv:true, sp:ARTIST_SPOTIFY},
+    /* 25-12-2026 · Entra el video oficial de HAYABUSA (khPKHadvkV0); ORBITÁNDOTE y
+       HAYABUSA (Live) dejan de ir a la página de artista: ya tienen tema en Spotify. */
+    {yt:"khPKHadvkV0", t:"HAYABUSA (Video Oficial)", badge:"Nuevo", uv:true, sp:"https://open.spotify.com/track/3nOhymSrJ3EW5txsuzWNny?utm_source=zignalez.cl&utm_medium=videos&utm_campaign=hayabusa"},
+    {yt:"f1n262mj6AE", t:"LUCE BIEN (ft ACHEH & D-FOX)", badge:"Video oficial", uv:true, sp:"https://orcd.co/lucebienzignalezachefox?utm_source=zignalez.cl&utm_medium=videos&utm_campaign=lucebien", desde:"2026-10-01T20:00:00-03:00"},
+    {yt:"lzW1ZlMEqTs", t:"ORBITÁNDOTE (Studio Preview)", badge:"Preview", sp:"https://open.spotify.com/track/30MZLAXFLN1cwuZcR6Qrju"},
+    {yt:"sf9pJw4ww8w", t:"HAYABUSA (Live)", badge:"con Flacko Loyal", uv:true, sp:"https://open.spotify.com/track/3nOhymSrJ3EW5txsuzWNny"},
     {yt:"_nAUBog0kzk", t:"ALTA GAMA (ft Migue Ramos)", badge:"Video Lyrics", sp:"https://open.spotify.com/track/7N2R96fWEwgVT0PLRfSs0I"},
     {yt:"JGGHQ7kpn_Q", t:"GATAS & GANGSTERS", badge:"Video", sp:"https://open.spotify.com/album/0H5aw80rGzBj0G5HlNMXvY"},
     {yt:"tHt8pvWICdc", t:"Puesta Pa' Mí (ft Brignacio)", badge:"Show", sp:ARTIST_SPOTIFY, th:"hqdefault"},
