@@ -8,8 +8,14 @@
      página de artista — NO se inventan IDs de álbum. */
   var ARTIST_SPOTIFY = "https://open.spotify.com/artist/0M4ZFfQbpLYiLksk0QyOph";
   var VIDEOS = [
-    {yt:"lzW1ZlMEqTs", t:"ORBITÁNDOTE (Studio Preview)", badge:"Preview", sp:ARTIST_SPOTIFY},
-    {yt:"sf9pJw4ww8w", t:"HAYABUSA (Live)", badge:"con Flacko Loyal", uv:true, sp:ARTIST_SPOTIFY},
+    /* desde: el video es PRIVADO en YouTube hasta el estreno; antes de esa hora no se pinta
+       (una tarjeta con "video no disponible" es peor que ninguna). ?estreno=post lo fuerza. */
+    /* 25-12-2026 · Entra el video oficial de HAYABUSA (khPKHadvkV0); ORBITÁNDOTE y
+       HAYABUSA (Live) dejan de ir a la página de artista: ya tienen tema en Spotify. */
+    {yt:"khPKHadvkV0", t:"HAYABUSA (Video Oficial)", badge:"Nuevo", uv:true, sp:"https://open.spotify.com/track/3nOhymSrJ3EW5txsuzWNny?utm_source=zignalez.cl&utm_medium=videos&utm_campaign=hayabusa"},
+    {yt:"f1n262mj6AE", t:"LUCE BIEN (ft ACHEH & D-FOX)", badge:"Video oficial", uv:true, sp:"https://orcd.co/lucebienzignalezachefox?utm_source=zignalez.cl&utm_medium=videos&utm_campaign=lucebien", desde:"2026-10-01T20:00:00-03:00"},
+    {yt:"lzW1ZlMEqTs", t:"ORBITÁNDOTE (Studio Preview)", badge:"Preview", sp:"https://open.spotify.com/track/30MZLAXFLN1cwuZcR6Qrju"},
+    {yt:"sf9pJw4ww8w", t:"HAYABUSA (Live)", badge:"con Flacko Loyal", uv:true, sp:"https://open.spotify.com/track/3nOhymSrJ3EW5txsuzWNny"},
     {yt:"_nAUBog0kzk", t:"ALTA GAMA (ft Migue Ramos)", badge:"Video Lyrics", sp:"https://open.spotify.com/track/7N2R96fWEwgVT0PLRfSs0I"},
     {yt:"JGGHQ7kpn_Q", t:"GATAS & GANGSTERS", badge:"Video", sp:"https://open.spotify.com/album/0H5aw80rGzBj0G5HlNMXvY"},
     {yt:"tHt8pvWICdc", t:"Puesta Pa' Mí (ft Brignacio)", badge:"Show", sp:ARTIST_SPOTIFY, th:"hqdefault"},
@@ -20,8 +26,8 @@
   ];
   // TikToks reales de @zignalez (extraídos sept 2026). Se pueden reordenar por vistas cuando cargues las métricas.
   var TIKTOKS = [
-    {u:"https://www.tiktok.com/@zignalez/video/7675938769161293074", t:"Sola llega, sola se va \u00b7 #Hayabusa"},
     {u:"https://www.tiktok.com/@zignalez/video/7677398562413546770", t:"LUCE BIEN \u00b7 con Fox y Acheh"},
+    {u:"https://www.tiktok.com/@zignalez/video/7675938769161293074", t:"Sola llega, sola se va \u00b7 #Hayabusa"},
     {u:"https://www.tiktok.com/@zignalez/video/7679510103124462856", t:"El beat de Flackito"},
     {u:"https://www.tiktok.com/@zignalez/video/7578195536180727058", t:"ORBIT\u00c1NDOTE \u00b7 preview"},
     {u:"https://www.tiktok.com/@zignalez/video/7344853825775275269", t:"ALTA GAMA \u00b7 con Migue Ramos"},
@@ -32,10 +38,21 @@
   var IG_IMAGES = [];
 
   /* ====== VIDEOS ====== */
-  var vgrid = document.getElementById('vgrid');
+  /* 03-10-2026 · HdU-43: el contenedor pasó de grilla (#vriel) a riel (#cfVideos).
+     Las tarjetas no cambian: sirven a los dos. */
+  var vriel = document.getElementById('cfVideos');
   var openVideo = null;
   function closeVideo(card){ if(!card) return; var f=card.querySelector('.vframe'); if(f){ var fr=f.querySelector('iframe'); if(fr) fr.remove(); } card.classList.remove('open'); if(openVideo===card) openVideo=null; }
-  VIDEOS.forEach(function(v){
+  var estrenoForzado = /[?&]estreno=post\b/.test(location.search);
+  var disponible = function(v){ return !v.desde || estrenoForzado || Date.parse(v.desde) <= Date.now(); };
+  /* 01-10-2026 · Si el visitante esta en la pagina cuando llega la hora del estreno,
+     estreno.js dispara 'estreno:post' y la tarjeta gateada entra al frente sin recargar. */
+  document.addEventListener('estreno:post', function(e){
+    var ahora = (e.detail && e.detail.ahora) || Date.now();
+    VIDEOS.forEach(function(v){ if(v.desde && !v._pintado && Date.parse(v.desde) <= ahora){ v._pintado = true; pintarVideo(v, true); } });
+  });
+  VIDEOS.filter(disponible).forEach(function(v){ v._pintado = true; pintarVideo(v, false); });
+  function pintarVideo(v, alFrente){
     var card = document.createElement('div'); card.className='vcard';
     var spDisabled = (v.sp === ARTIST_SPOTIFY);
     card.innerHTML =
@@ -50,7 +67,9 @@
         '<div class="vtitle">'+v.t+'</div>' +
         '<div class="vactions">' +
           '<a class="chip" href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener">YouTube ↗</a>' +
-          '<a class="chip sp" href="'+v.sp+'" target="_blank" rel="noopener"'+(spDisabled?' title="En Spotify: pronto"':'')+'>'+(spDisabled?'Spotify · pronto ↗':'Spotify ↗')+'</a>' +
+          /* 02-10-2026 · Si todavia no esta en Spotify no se muestra el chip.
+             "Spotify · pronto" le cuenta al visitante lo que NO tienes. */
+          (spDisabled ? '' : '<a class="chip sp" href="'+v.sp+'" target="_blank" rel="noopener">Spotify ↗</a>') +
         '</div>' +
       '</div>';
     var thumb = card.querySelector('.vthumb');
@@ -73,12 +92,31 @@
       card.classList.add('open'); openVideo=card;
     });
     card.querySelector('.vclose').addEventListener('click', function(e){ e.stopPropagation(); closeVideo(card); });
-    vgrid.appendChild(card);
-  });
+    if(alFrente && vriel.firstChild) vriel.insertBefore(card, vriel.firstChild); else vriel.appendChild(card);
+    /* El riel se engancha cuando ya hay tarjetas; algunas entran por temporizador. */
+    if(window.ZCR) window.ZCR.montar();
+  }
 
   /* ====== TikTok ====== */
   var tkMount = document.getElementById('tk-mount');
   var openTk=null;
+  /* 03-10-2026 · HdU-45 · Portada local opcional: assets/tiktok/<id>.jpg.
+     Si el archivo existe se usa como portada; si no, queda la tarjeta de marca
+     de siempre. Detecta por carga, no por lista: agregar el archivo basta.
+     NO se fija ninguna URL del CDN de TikTok: vienen firmadas y caducan, y una
+     tarjeta rota es peor que una sin foto. */
+  function portadaTk(cell, id){
+    if(!id) return;
+    var im = new Image();
+    im.onload = function(){
+      var c = cell.querySelector('.tkc-cover'); if(!c) return;
+      var tag = '<img class="tkc-img" src="assets/tiktok/'+id+'.jpg" alt="" loading="lazy" decoding="async">';
+      cell._poster = tag + cell._poster;      /* para que closeTk la restaure */
+      c.insertAdjacentHTML('afterbegin', tag);
+      cell.classList.add('has-img');
+    };
+    im.src = 'assets/tiktok/' + id + '.jpg';
+  }
   function bindPlay(cell){ var pb=cell.querySelector('.tkc-play'); if(pb) pb.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); playTk(cell); }); }
   function closeTk(cell){ if(!cell) return; var c=cell.querySelector('.tkc-cover'); if(c && cell._poster!=null){ c.innerHTML=cell._poster; bindPlay(cell); } cell.classList.remove('playing'); if(openTk===cell) openTk=null; }
   function playTk(cell){
@@ -102,6 +140,7 @@
       cell._poster=poster;
       cell.innerHTML='<div class="tkc-cover">'+poster+'</div>';
       bindPlay(cell);
+      portadaTk(cell, id);
       rail.appendChild(cell);
     });
     tkMount.appendChild(rail);
@@ -175,12 +214,18 @@
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
+    /* 01-10-2026 · altas a la lista durante el estreno, para saber si el estreno la movio */
+    try{ if(document.documentElement.classList.contains('estreno-post') && typeof window.clarity==='function') window.clarity('event','lista_post'); }catch(err){}
     if(!sb){
       note.className='form-note err';
       note.textContent='Algo falló de mi lado. Recarga la página y vuelve a intentar.';
       return;
     }
-    var emailVal = form.email.value.trim();
+    /* 04-10-2026 · fix-15. Supabase Auth guarda el correo en minúsculas; el
+       insert del WhatsApp no lo hacía. "Simon@Gmail.com" quedaba en una fila
+       con WhatsApp y la confirmación creaba otra, "simon@gmail.com", sin él:
+       el ON CONFLICT (email) del trigger no las juntaba. */
+    var emailVal = form.email.value.trim().toLowerCase();
     var wspVal = form.whatsapp ? form.whatsapp.value.trim() : '';
     if(!emailVal || !document.getElementById('consent').checked){
       note.className='form-note warn'; note.textContent='Falta tu correo y marcar el cuadrito de abajo.'; return;
@@ -548,6 +593,11 @@
           t.duration_seconds = t.preview_path ? (t.preview_seconds || 0) : 0;
           t.peaks            = null;   /* los picos son del tema entero, no del recorte */
           return t;
+        }).filter(function(t){
+          /* 02-10-2026 · Una maqueta sin extracto publicado salia en la lista
+             atenuada y en 0:00. Quien ya pago con su correo veia un item muerto
+             como recompensa. No se lista hasta que tenga recorte. */
+          return !!t.file_path && t.duration_seconds > 0;
         });
         if(!tracks.length){
           setState('Las maquetas están en el horno. Te aviso apenas suban.');
