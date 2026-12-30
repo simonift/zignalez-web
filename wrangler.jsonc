@@ -1,0 +1,15 @@
+{
+  "name": "zignalez-catalog",
+  "main": "worker/src/index.js",
+  "compatibility_date": "2026-09-07",
+  "d1_databases": [
+    {
+      "binding": "CATALOG_DB",
+      "database_name": "zignalez-catalog",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+    }
+  ],
+  "triggers": {
+    "crons": ["17 */6 * * *"]
+  }
+}
